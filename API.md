@@ -1,22 +1,22 @@
-# API DOKUMENTACIJA
+# API DOCUMENTATION
 
-Kompletan pregled svih REST API endpoint-a.
+Complete overview of all REST API endpoints.
 
-## Opšte Informacije
+## General Information
 
 ### Base URL
-- **Lokalno**: `http://localhost:8765`
+- **Local**: `http://localhost:8765`
 - **Docker**: `http://localhost:8765`
 
-### Autentifikacija
-Svi endpoint-i zahtevaju JWT token u `Authorization` header-u:
+### Authentication
+All endpoints require JWT token in `Authorization` header:
 ```
 Authorization: Bearer eyJhbGciOiJIUzUxMiJ9...
 ```
 
-### Tipski odgovori
+### Response Types
 
-**Uspešan odgovor (200 OK):**
+**Successful response (200 OK):**
 ```json
 {
   "data": {...},
@@ -25,7 +25,7 @@ Authorization: Bearer eyJhbGciOiJIUzUxMiJ9...
 }
 ```
 
-**Greška (4xx, 5xx):**
+**Error (4xx, 5xx):**
 ```json
 {
   "error": "Fighter not found",
@@ -36,13 +36,13 @@ Authorization: Bearer eyJhbGciOiJIUzUxMiJ9...
 
 ---
 
-## 1. AUTENTIFIKACIJA
+## 1. AUTHENTICATION
 
-### 1.1 Login (Bez autentifikacije)
+### 1.1 Login (No authentication required)
 
 **Endpoint:** `POST /api/auth/login`
 
-**Telo zahteva:**
+**Request body:**
 ```json
 {
   "username": "fighter1"
@@ -58,12 +58,12 @@ Authorization: Bearer eyJhbGciOiJIUzUxMiJ9...
 }
 ```
 
-**Napomene:**
-- Koristiš bilo koji username - token će biti generisan
-- Token važi 1 sat
-- Koristi token sa "Bearer " prefiksom
+**Notes:**
+- Use any username - token will be generated
+- Token valid for 1 hour
+- Use token with "Bearer " prefix
 
-### 1.2 Validacija Tokena (Bez autentifikacije)
+### 1.2 Token Validation (No authentication required)
 
 **Endpoint:** `POST /api/auth/validate`
 
@@ -94,7 +94,7 @@ Authorization: Bearer eyJhbGciOiJIUzUxMiJ9...
 
 ## 2. FIGHTER SERVICE (Port 8001)
 
-### 2.1 Kreiraj Borca
+### 2.1 Create Fighter
 
 **Endpoint:** `POST /api/fighters`
 
@@ -198,14 +198,14 @@ Authorization: Bearer eyJhbGciOiJIUzUxMiJ9...
 }
 ```
 
-### 2.4 Dobij Najbolje Borce
+### 2.4 Get Top Fighters
 
 **Endpoint:** `GET /api/fighters/top-fighters`
 
-**Query Parametri:**
-- `limit` (optional, default=10) - Koliko boraca da vratiš
+**Query Parameters:**
+- `limit` (optional, default=10) - How many fighters to return
 
-**Odgovor (200 OK):**
+**Response (200 OK):**
 ```json
 {
   "data": [
@@ -227,12 +227,12 @@ Authorization: Bearer eyJhbGciOiJIUzUxMiJ9...
 }
 ```
 
-### 2.5 Pretraga po Imenu
+### 2.5 Search by Name
 
 **Endpoint:** `GET /api/fighters/search/by-name`
 
 **Query Parametri:**
-- `name` (required) - Deo imena za pretragu
+- `name` (required) - Part of name to search
 
 **Odgovor (200 OK):**
 ```json
@@ -247,21 +247,21 @@ Authorization: Bearer eyJhbGciOiJIUzUxMiJ9...
 }
 ```
 
-### 2.6 Pretraga po Statusu
+### 2.6 Search by Status
 
 **Endpoint:** `GET /api/fighters/search/by-status`
 
 **Query Parametri:**
 - `status` (required) - ACTIVE, INACTIVE, RETIRED
 
-### 2.7 Pretraga po Nivou Veštine
+### 2.7 Search by Skill Level
 
 **Endpoint:** `GET /api/fighters/search/by-skill-level`
 
 **Query Parametri:**
-- `minSkillLevel` (required) - Minimalni nivo (0-10)
+- `minSkillLevel` (required) - Minimum level (0-10)
 
-### 2.8 Ažuriraj Borca
+### 2.8 Update Fighter
 
 **Endpoint:** `PUT /api/fighters/{id}`
 
@@ -274,7 +274,7 @@ Authorization: Bearer eyJhbGciOiJIUzUxMiJ9...
 }
 ```
 
-**Odgovor (200 OK):** Ažurirani borač
+**Response (200 OK):** Updated fighter
 
 ### 2.9 Ažuriraj Pobede/Poraze
 

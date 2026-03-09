@@ -1,8 +1,8 @@
-# ARHITEKTURA SISTEMA
+# SYSTEM ARCHITECTURE
 
-Detaljni pregled Fight Club microservices arhitekture.
+Detailed overview of Fight Club microservices architecture.
 
-## 1. Sistemska Arhitektura
+## 1. System Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -52,52 +52,52 @@ Detaljni pregled Fight Club microservices arhitekture.
 ## 2. Microservices
 
 ### Fighter Service (Port 8001)
-**Odgovornost:**
-- Upravljanje borcima
-- Čuvanje statistike po borcu
-- Filtiranje i pretraga boraca
+**Responsibilities:**
+- Fighter management
+- Fighter statistics storage
+- Fighter filtering and search
 
 **Database Tables:**
-- `fighter` (glavna tabela)
-- `fighter_stats` (statistika)
-- `fighter_achievements` (dostignuća)
+- `fighter` (main table)
+- `fighter_stats` (statistics)
+- `fighter_achievements` (achievements)
 
 **Ključne Operacije:**
 ```
-POST   /api/fighters                    → Kreiraj borca
-GET    /api/fighters                    → Svi borci
-GET    /api/fighters/{id}               → Jedan borač
-GET    /api/fighters/top-fighters       → Najbolji borci
-PATCH  /api/fighters/{id}/record        → Ažuriraj pobede/poraze
-DELETE /api/fighters/{id}               → Obriši
+POST   /api/fighters                    → Create fighter
+GET    /api/fighters                    → All fighters
+GET    /api/fighters/{id}               → Single fighter
+GET    /api/fighters/top-fighters       → Top fighters
+PATCH  /api/fighters/{id}/record        → Update wins/losses
+DELETE /api/fighters/{id}               → Delete
 ```
 
 **Interservices:**
-- Koristi se od: Fight, Tournament, Statistics servisa
+- Used by: Fight, Tournament, Statistics services
 
 ---
 
 ### Fight Service (Port 8002)
-**Odgovornost:**
-- Upravljanje mečevima
-- PROBABILISTIČKI PRORAČUN šansi
-- Simulacija mečeva
+**Responsibilities:**
+- Fight management
+- PROBABILISTIC CALCULATION of odds
+- Fight simulation
 
 **Database Tables:**
-- `fight` (mečevi)
-- `fight_history` (istorija događaja)
-- `fight_rules` (pravila)
+- `fight` (fights)
+- `fight_history` (event history)
+- `fight_rules` (rules)
 
-**Kompleksna Logika - Probabilistički Proračun:**
+**Complex Logic - Probabilistic Calculation:**
 ```
 Input: Fighter1 (skill=8, experience=10, wins=5, losses=2)
        Fighter2 (skill=7, experience=8, wins=3, losses=1)
 
-Korak 1: Osnovna šansa
+Step 1: Base odds
    Fighter1_base = 8 (0-10 skill level)
    Fighter2_base = 7
 
-Korak 2: Bonus za iskustvo
+Step 2: Experience bonus
    Fighter1_exp = min(10 * 0.1, 2.0) = 1.0
    Fighter2_exp = min(8 * 0.1, 2.0) = 0.8
 
@@ -128,7 +128,7 @@ GET  /api/fights/{id}/history    → Istorija mečka
 
 **Interservices:**
 - Poziva: Fighter Service (Feign)
-- Koristi se od: Tournament, Statistics servisa
+- Used by: Tournament, Statistics services
 
 ---
 

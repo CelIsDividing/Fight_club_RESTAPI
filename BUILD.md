@@ -1,33 +1,33 @@
-# BUILD INSTRUKCIJE
+# BUILD INSTRUCTIONS
 
-Detaljne instrukcije za build, testiranje i deployment Fight Club sistema.
+Detailed instructions for building, testing and deploying the Fight Club system.
 
 ## 1. Maven Build
 
-### Clean Build (uklanja sve stare fajlove)
+### Clean Build (removes all old files)
 
 ```bash
 cd c:\Users\krist\Documents\Fakultet\Fight_club_rzk
 mvn clean install -DskipTests
 ```
 
-Rezultat: Generiše `target/` folder u svakom servisu sa JAR fajlovima.
+Result: Generates `target/` folder in each service with JAR files.
 
-### Build sa testiranjem (ako imaš testove)
+### Build with testing (if you have tests)
 
 ```bash
 mvn clean install
 ```
 
-### Build samo parent projekta
+### Build parent project only
 
 ```bash
 mvn clean package
 ```
 
-## 2. Provera Build-a
+## 2. Verify Build
 
-### Vidi da li su JAR fajlovi generirani
+### Check if JAR files are generated
 
 ```bash
 # Fighter Service
@@ -54,18 +54,18 @@ ls eureka-server\target\*.jar
 
 ## 3. Docker Build
 
-### Build sve Docker slike
+### Build all Docker images
 
 ```bash
 docker-compose build
 ```
 
-To će:
-- Učitati sve Dockerfile-e
-- Build svaki kontejner
-- Generiši slike: fight-club-fighter-service, fight-club-api-gateway, itd.
+This will:
+- Load all Dockerfiles
+- Build each container
+- Generate images: fight-club-fighter-service, fight-club-api-gateway, etc.
 
-### Vidi sve generirane slike
+### View all generated images
 
 ```bash
 docker images
@@ -73,31 +73,31 @@ docker images
 
 ## 4. Docker Run
 
-### Pokreni sve servise
+### Start all services
 
 ```bash
 docker-compose up
 ```
 
-`-d` flag za background pokretanje:
+`-d` flag for background execution:
 ```bash
 docker-compose up -d
 ```
 
-### Čekaj da se sve pokrene
+### Wait for everything to start
 
 Eureka:      http://localhost:8761
 Config:      http://localhost:8888
 Fighters:    http://localhost:8765/api/fighters
 API Gateway: http://localhost:8765
 
-### Zaustavi sve servise
+### Stop all services
 
 ```bash
 docker-compose down
 ```
 
-### Obriši sve servise i volume-y
+### Delete all services and volumes
 
 ```bash
 docker-compose down -v
@@ -119,62 +119,62 @@ use fight_club;
 source database.sql;
 ```
 
-### Pokreni Eureka (obavezno prvo)
+### Start Eureka (required first)
 
 ```bash
 cd eureka-server
 mvn spring-boot:run
 ```
 
-Čekaj da se pokrene: http://localhost:8761
+Wait for startup: http://localhost:8761
 
-### Pokreni Config Server (u novom terminalu)
+### Start Config Server (in new terminal)
 
 ```bash
 cd config-server
 mvn spring-boot:run
 ```
 
-### Pokreni Fighter Service (u novom terminalu)
+### Start Fighter Service (in new terminal)
 
 ```bash
 cd fighter-service
 mvn spring-boot:run
 ```
 
-Čekaj da se registruje u Eureka-i.
+Wait for registration in Eureka.
 
-### Pokreni Fight Service (u novom terminalu)
+### Start Fight Service (in new terminal)
 
 ```bash
 cd fight-service
 mvn spring-boot:run
 ```
 
-### Pokreni Tournament Service (u novom terminalu)
+### Start Tournament Service (in new terminal)
 
 ```bash
 cd tournament-service
 mvn spring-boot:run
 ```
 
-### Pokreni Statistics Service (u novom terminalu)
+### Start Statistics Service (in new terminal)
 
 ```bash
 cd statistics-service
 mvn spring-boot:run
 ```
 
-### Pokreni API Gateway (u novom terminalu)
+### Start API Gateway (in new terminal)
 
 ```bash
 cd api-gateway
 mvn spring-boot:run
 ```
 
-## 6. Testiranje API-ja
+## 6. API Testing
 
-### Login za token
+### Login for token
 
 ```bash
 curl -X POST http://localhost:8765/api/auth/login \
@@ -182,7 +182,7 @@ curl -X POST http://localhost:8765/api/auth/login \
   -d '{"username":"testuser"}'
 ```
 
-Odgovor:
+Response:
 ```json
 {
   "token": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ0ZXN0dXNlciIsImlhdCI6MTcwNTAwMDAwMCwiZXhwIjoxNzA1MDAzNjAwfQ.token...",
@@ -191,7 +191,7 @@ Odgovor:
 }
 ```
 
-### Kreiraj borca
+### Create a fighter
 
 ```bash
 curl -X POST http://localhost:8765/api/fighters \
@@ -207,7 +207,7 @@ curl -X POST http://localhost:8765/api/fighters \
   }'
 ```
 
-### Kreiraj drugi borca (za mečko)
+### Create second fighter (for fight)
 
 ```bash
 curl -X POST http://localhost:8765/api/fighters \
@@ -223,30 +223,30 @@ curl -X POST http://localhost:8765/api/fighters \
   }'
 ```
 
-### Rasporedi mečko
+### Schedule a fight
 
 ```bash
 curl -X POST "http://localhost:8765/api/fights/schedule?fighter1Id=1&fighter2Id=2&fightType=EXHIBITION" \
   -H "Authorization: Bearer YOUR_TOKEN"
 ```
 
-### Simuliraj mečko
+### Simulate a fight
 
 ```bash
 curl -X POST http://localhost:8765/api/fights/1/simulate \
   -H "Authorization: Bearer YOUR_TOKEN"
 ```
 
-Proverava probabilističku šansu i generiše rezultat!
+Checks probabilistic odds and generates result!
 
-### Dobij sve borce
+### Get all fighters
 
 ```bash
 curl -X GET http://localhost:8765/api/fighters \
   -H "Authorization: Bearer YOUR_TOKEN"
 ```
 
-### Dobij ranking
+### Get rankings
 
 ```bash
 curl -X GET http://localhost:8765/api/statistics/rankings \
@@ -255,7 +255,7 @@ curl -X GET http://localhost:8765/api/statistics/rankings \
 
 ## 7. Debugging
 
-### Vidi logove servisa
+### View service logs
 
 ```bash
 docker-compose logs fighter-service
@@ -268,22 +268,22 @@ Real-time:
 docker-compose logs -f fight-service
 ```
 
-### Ako servis ne starta
+### If service doesn't start
 
-1. Vidi port - možda je zauzet:
+1. Check port - might be in use:
 ```bash
 lsof -i :8001  # Fighter Service
 lsof -i :8765  # API Gateway
 ```
 
-2. Obriši sve i počni iznova:
+2. Delete everything and start over:
 ```bash
 docker-compose down -v
 docker-compose build --no-cache
 docker-compose up
 ```
 
-3. Proveri connection:
+3. Check connections:
 ```bash
 # MySQL
 mysql -u root -p fight_club
@@ -292,9 +292,9 @@ mysql -u root -p fight_club
 curl http://localhost:8761
 ```
 
-## 8. Submission (Prebena Verzija)
+## 8. Submission (Ready Version)
 
-1. **Obriši compiled fajlove:**
+1. **Delete compiled files:**
 ```bash
 mvn clean
 ```
@@ -308,24 +308,24 @@ Compress-Archive -Path ./* -DestinationPath Fight_Club_RZK.zip -Exclude "target"
 7z a -r Fight_Club_RZK.zip . -xr!target -xr!.git
 ```
 
-3. **Ili direktno iz Explorer-a:**
-- Selektuj sve fajlove
-- Desni klik → Send to → Compressed folder
-- Obriši `target/` foldera iz ZIP-a
+3. **Or directly from Explorer:**
+- Select all files
+- Right click → Send to → Compressed folder
+- Delete `target/` folder from ZIP
 
-4. **Upload na assignment platform**
+4. **Upload to assignment platform**
 
 ## 9. Performance Tips
 
-### Brži build
+### Faster build
 
 ```bash
-# Skip testove (ako su implementirani)
+# Skip tests (if implemented)
 mvn clean install -DskipTests
 
 # Parallel build
 mvn clean install -T 1C -DskipTests
-# -T 1C = 1 thread po core
+# -T 1C = 1 thread per core
 ```
 
 ### Brži Docker build
@@ -340,19 +340,19 @@ docker container prune
 
 ## 10. Common Issues
 
-### Greška: "Cannot connect to MySQL"
-- Proveri da li je MySQL pokrenuta
-- Ili koristiš Docker: `docker-compose up mysql`
+### Error: "Cannot connect to MySQL"
+- Check if MySQL is running
+- Or use Docker: `docker-compose up mysql`
 
-### Greška: "Port 8761 already in use"
-- Ubij proces na tom portu: `lsof -i :8761`
-- Ili promeni port u application.properties
+### Error: "Port 8761 already in use"
+- Kill process on that port: `lsof -i :8761`
+- Or change port in application.properties
 
-### Greška: "Config Server not found"
+### Error: "Config Server not found"
 - Proveri da li je Config Server pokrenuta PRVO
-- Čekaj 10 sekundi pre nego što pokućeš ostale servise
+- Wait 10 seconds before trying other services
 
-### Greška: "Feign client cannot reach Fighter Service"
+### Error: "Feign client cannot reach Fighter Service"
 - Proveri da li je Fighter Service registrovana u Eureka-i
 - Vidi: http://localhost:8761
 

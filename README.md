@@ -1,95 +1,95 @@
 # Fight Club - Microservices Architecture
 
-Kompletan Fight Club microservices sistem sa Spring Cloud i Docker podrškkom.
+Complete Fight Club microservices system with Spring Cloud and Docker support.
 
-## Arhitektura
+## Architecture
 
-### Činioci sistema:
+### System Components:
 
-1. **Fighter Service (port 8001)** - Upravljanje borcima
-2. **Fight Service (port 8002)** - Upravljanje mečevima sa probabilističkim proračunom
-3. **Tournament Service (port 8003)** - Upravljanje turnirima
-4. **Statistics Service (port 8004)** - Rangiranje i statistika
+1. **Fighter Service (port 8001)** - Fighter management
+2. **Fight Service (port 8002)** - Fight management with probabilistic calculation
+3. **Tournament Service (port 8003)** - Tournament management
+4. **Statistics Service (port 8004)** - Ranking and statistics
 5. **Eureka Server (port 8761)** - Service Discovery
-6. **Config Server (port 8888)** - Centralizovana konfiguracija
-7. **API Gateway (port 8765)** - Gateway sa JWT autentifikacijom
-8. **MySQL (port 3306)** - Baza podataka
+6. **Config Server (port 8888)** - Centralized configuration
+7. **API Gateway (port 8765)** - Gateway with JWT authentication
+8. **MySQL (port 3306)** - Database
 
-## Prerequisiti
+## Prerequisites
 
 - Java 21+
 - Maven 3.8+
 - Docker & Docker Compose
-- MySQL 8.0+ (ako koristiš lokalni setup)
+- MySQL 8.0+ (if using local setup)
 - Git
 
-## Lokalni Setup (bez Docker-a)
+## Local Setup (without Docker)
 
-### 1. Pripremi bazu
+### 1. Prepare database
 
 ```bash
 mysql -u root -p < database.sql
 ```
 
-### 2. Build projekat
+### 2. Build project
 
 ```bash
 mvn clean install
 ```
 
-### 3. Pokreni servise redom:
+### 3. Start services in order:
 
 ```bash
-# Eureka Server (obavezno prvo)
+# Eureka Server (mandatory first)
 cd eureka-server
 mvn spring-boot:run
 
-# Config Server (u novom terminalu)
+# Config Server (in new terminal)
 cd config-server
 mvn spring-boot:run
 
-# Fighter Service (u novom terminalu)
+# Fighter Service (in new terminal)
 cd fighter-service
 mvn spring-boot:run
 
-# Fight Service (u novom terminalu)
+# Fight Service (in new terminal)
 cd fight-service
 mvn spring-boot:run
 
-# Tournament Service (u novom terminalu)
+# Tournament Service (in new terminal)
 cd tournament-service
 mvn spring-boot:run
 
-# Statistics Service (u novom terminalu)
+# Statistics Service (in new terminal)
 cd statistics-service
 mvn spring-boot:run
 
-# API Gateway (u novom terminalu)
+# API Gateway (in new terminal)
 cd api-gateway
 mvn spring-boot:run
 ```
 
 ## Docker Setup
 
-### Build sve slike
+### Build all images
 
 ```bash
 docker-compose build
 ```
 
-### Pokreni sve servise
+### Start all services
 
 ```bash
 docker-compose up
 ```
 
-### Zaustavi sve servise
+### Stop all services
 
 ```bash
 docker-compose down
 ```
 
-### Vidi logove
+### View logs
 
 ```bash
 docker-compose logs -f
@@ -97,7 +97,7 @@ docker-compose logs -f
 
 ## API Endpoints
 
-### 1. Autentifikacija (API Gateway)
+### 1. Authentication (API Gateway)
 
 **Login:**
 ```bash
@@ -109,7 +109,7 @@ Content-Type: application/json
 }
 ```
 
-Odgovor:
+Response:
 ```json
 {
   "token": "eyJhbGciOiJIUzUxMiJ9...",
@@ -118,7 +118,7 @@ Odgovor:
 }
 ```
 
-**Validacija tokena:**
+**Token validation:**
 ```bash
 POST http://localhost:8765/api/auth/validate
 Content-Type: application/json
@@ -130,7 +130,7 @@ Content-Type: application/json
 
 ### 2. Fighter Service (8001)
 
-**Kreiraj borca:**
+**Create fighter:**
 ```bash
 POST http://localhost:8765/api/fighters
 Authorization: Bearer <token>
@@ -146,38 +146,38 @@ Content-Type: application/json
 }
 ```
 
-**Dobij borca:**
+**Get fighter:**
 ```bash
 GET http://localhost:8765/api/fighters/{id}
 Authorization: Bearer <token>
 ```
 
-**Dobij sve borce:**
+**Get all fighters:**
 ```bash
 GET http://localhost:8765/api/fighters
 Authorization: Bearer <token>
 ```
 
-**Dobij najbolje borce:**
+**Get top fighters:**
 ```bash
 GET http://localhost:8765/api/fighters/top-fighters?limit=10
 Authorization: Bearer <token>
 ```
 
-**Ažuriraj borca:**
+**Update fighter:**
 ```bash
 PUT http://localhost:8765/api/fighters/{id}
 Authorization: Bearer <token>
 Content-Type: application/json
 ```
 
-**Ažuriraj pobede/poraze:**
+**Update wins/losses:**
 ```bash
 PATCH http://localhost:8765/api/fighters/{id}/record?result=WIN
 Authorization: Bearer <token>
 ```
 
-**Obriši borca:**
+**Delete fighter:**
 ```bash
 DELETE http://localhost:8765/api/fighters/{id}
 Authorization: Bearer <token>
@@ -185,31 +185,31 @@ Authorization: Bearer <token>
 
 ### 3. Fight Service (8002)
 
-**Rasporedi mečko:**
+**Schedule fight:**
 ```bash
 POST http://localhost:8765/api/fights/schedule?fighter1Id=1&fighter2Id=2&fightType=EXHIBITION
 Authorization: Bearer <token>
 ```
 
-**Dobij mečko:**
+**Get fight:**
 ```bash
 GET http://localhost:8765/api/fights/{id}
 Authorization: Bearer <token>
 ```
 
-**Dobij sve mečkove:**
+**Get all fights:**
 ```bash
 GET http://localhost:8765/api/fights
 Authorization: Bearer <token>
 ```
 
-**Simuliraj mečko (kompleksna operacija sa probabilističkim proračunom):**
+**Simulate fight (complex operation with probabilistic calculation):**
 ```bash
 POST http://localhost:8765/api/fights/{id}/simulate
 Authorization: Bearer <token>
 ```
 
-**Dobij istoriju mečka:**
+**Get fight history:**
 ```bash
 GET http://localhost:8765/api/fights/{id}/history
 Authorization: Bearer <token>
@@ -217,7 +217,7 @@ Authorization: Bearer <token>
 
 ### 4. Tournament Service (8003)
 
-**Kreiraj turnir:**
+**Create tournament:**
 ```bash
 POST http://localhost:8765/api/tournaments
 Authorization: Bearer <token>
@@ -233,25 +233,25 @@ Content-Type: application/json
 }
 ```
 
-**Dobij turnir:**
+**Get tournament:**
 ```bash
 GET http://localhost:8765/api/tournaments/{id}
 Authorization: Bearer <token>
 ```
 
-**Dodaj učesnika:**
+**Add participant:**
 ```bash
 POST http://localhost:8765/api/tournaments/{tournamentId}/participants/{fighterId}
 Authorization: Bearer <token>
 ```
 
-**Generiši bracket:**
+**Generate bracket:**
 ```bash
 POST http://localhost:8765/api/tournaments/{tournamentId}/generate-bracket
 Authorization: Bearer <token>
 ```
 
-**Dobij bracket:**
+**Get bracket:**
 ```bash
 GET http://localhost:8765/api/tournaments/{tournamentId}/bracket
 Authorization: Bearer <token>
@@ -259,25 +259,25 @@ Authorization: Bearer <token>
 
 ### 5. Statistics Service (8004)
 
-**Dobij ranking:**
+**Get ranking:**
 ```bash
 GET http://localhost:8765/api/statistics/rankings/{fighterId}
 Authorization: Bearer <token>
 ```
 
-**Dobij top 10 boraca:**
+**Get top 10 fighters:**
 ```bash
 GET http://localhost:8765/api/statistics/rankings/top/10
 Authorization: Bearer <token>
 ```
 
-**Dobij leaderboard:**
+**Get leaderboard:**
 ```bash
 GET http://localhost:8765/api/statistics/leaderboard
 Authorization: Bearer <token>
 ```
 
-**Ažuriraj season statistics:**
+**Update season statistics:**
 ```bash
 POST http://localhost:8765/api/statistics/season/{fighterId}?result=WIN
 Authorization: Bearer <token>
@@ -285,17 +285,17 @@ Authorization: Bearer <token>
 
 ## Database Schema
 
-Baza ima sledeće tabele:
+The database contains the following tables:
 
 ### Fighter Service
-- `fighter` - Osnovni podaci o borcima
-- `fighter_stats` - Statistika po borcu
-- `fighter_achievements` - Dostignuća borca
+- `fighter` - Basic fighter information
+- `fighter_stats` - Statistics per fighter
+- `fighter_achievements` - Fighter achievements
 
 ### Fight Service
-- `fight` - Podaci o mečevima
-- `fight_history` - Istorija događaja tokom mečka
-- `fight_rules` - Pravila mečka
+- `fight` - Fight data
+- `fight_history` - Fight event history
+- `fight_rules` - Fight rules
 
 ### Tournament Service
 - `tournament` - Informacije o turnirima

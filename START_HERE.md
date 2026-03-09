@@ -1,37 +1,37 @@
-# 🚀 FIGHT CLUB MICROSERVICES - FINALNI STATUS
+# 🚀 FIGHT CLUB MICROSERVICES - FINAL STATUS
 
-## ✅ STATUS: SISTEM JE KOMPLETAN I SPREMAN ZA SUBMISSION
+## ✅ STATUS: SYSTEM IS COMPLETE AND READY FOR SUBMISSION
 
-Kompletna Fight Club microservices platforma sa svim potrebnim komponentama za produkciju.
+Complete Fight Club microservices platform with all production-ready components.
 
 ---
 
-## 📚 KOMPLETNA DOKUMENTACIJA
+## 📚 COMPLETE DOCUMENTATION
 
-Kreirano **8 komprehenzivnih dokumenata** sa ~2,600 linija teksta:
+Created **8 comprehensive documents** with ~2,600 lines of text:
 
-| Dokument | Status | Za Čitanje |
+| Document | Status | For Reading |
 |----------|--------|-----------|
-| [README.md](README.md) | ✅ | Početni pregled i setup |
-| [QUICK_START.md](QUICK_START.md) | ✅ | Brzi start (5 minuta) |
-| [API.md](API.md) | ✅ | 5 API sekcija sa primeri |
-| [BUILD.md](BUILD.md) | ✅ | Build, Docker, testiranje |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | ✅ | Sistemska arhitektura |
-| [PROJECT_SUMMARY.md](PROJECT_SUMMARY.md) | ✅ | Kompletan project summary |
-| [CHECKLIST.md](CHECKLIST.md) | ✅ | Checklist za odbanu |
-| [INDEX.md](INDEX.md) | ✅ | Navigacijski index |
-| [FILE_INVENTORY.md](FILE_INVENTORY.md) | ✅ | Inventory svih fajlova |
+| [README.md](README.md) | ✅ | Initial overview and setup |
+| [QUICK_START.md](QUICK_START.md) | ✅ | Quick start (5 minutes) |
+| [API.md](API.md) | ✅ | 5 API sections with examples |
+| [BUILD.md](BUILD.md) | ✅ | Build, Docker, testing |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | ✅ | System architecture |
+| [PROJECT_SUMMARY.md](PROJECT_SUMMARY.md) | ✅ | Complete project summary |
+| [CHECKLIST.md](CHECKLIST.md) | ✅ | Defense checklist |
+| [INDEX.md](INDEX.md) | ✅ | Navigation index |
+| [FILE_INVENTORY.md](FILE_INVENTORY.md) | ✅ | File inventory |
 
-#### Dodatni Resursi:
+#### Additional Resources:
 - [Fight_Club_API.postman_collection.json](Fight_Club_API.postman_collection.json) - Postman import
-- [database.sql](database.sql) - 11 tabela schema
-- [docker-compose.yml](docker-compose.yml) - 180+ linija orchestration
+- [database.sql](database.sql) - 11 table schema
+- [docker-compose.yml](docker-compose.yml) - 180+ lines of orchestration
 
 ---
 
-## 🏗️ ARHITEKTURA
+## 🏗️ ARCHITECTURE
 
-### 7 Servisa (4 Business + 3 Infrastructure)
+### 7 Services (4 Business + 3 Infrastructure)
 
 ```
 ┌─────────────────────────────────────────────────┐
@@ -44,83 +44,83 @@ Kreirano **8 komprehenzivnih dokumenata** sa ~2,600 linija teksta:
     MySQL (3306)
 ```
 
-### Kompleksne Operacije:
+### Complex Operations:
 
-- ✅ **Probabilistički Mečevi** - Fight Service
+- ✅ **Probabilistic Fights** - Fight Service
 - ✅ **Bracket Generation** - Tournament Service  
 - ✅ **Rating Calculation** - Statistics Service
 - ✅ **JWT Security** - API Gateway
 
 ---
 
-## 📊 KOMPLETNA CHECKLIST
+## 📊 COMPLETE CHECKLIST
 
-### ✅ BODY REQUIREMENTS (35 poena)
+### ✅ BODY REQUIREMENTS (35 points)
 
-- [x] **4+ Microservices** (19 poena)
+- [x] **4+ Microservices** (19 points)
   - Fighter Service - CRUD + Statistics
-  - Fight Service - Mečevi sa Probabilističkim Proračunom
-  - Tournament Service - Turniri sa Bracket Generation
-  - Statistics Service - Ranking i Leaderboard
+  - Fight Service - Fights with Probabilistic Calculation
+  - Tournament Service - Tournaments with Bracket Generation
+  - Statistics Service - Ranking and Leaderboard
 
-- [x] **API Gateway** (4 poena)
+- [x] **API Gateway** (4 points)
   - Spring Cloud Gateway
   - JWT Authentication
   - Service Routing
 
-- [x] **Eureka Server** (3 poena)
+- [x] **Eureka Server** (3 points)
   - Service Discovery
-  - Svi servisi registrovani
+  - All services registered
 
-- [x] **Config Server** (3 poena)
+- [x] **Config Server** (3 points)
   - Git Backend
   - 4 Service Properties
 
-- [x] **Docker** (6 poena)
-  - 7 Dockerfile-a
-  - docker-compose.yml sa MySQL
-  - Pravi redosled pokretanja
+- [x] **Docker** (6 points)
+  - 7 Dockerfiles
+  - docker-compose.yml with MySQL
+  - Proper startup order
 
-### ✅ DODATNO IMPLEMENTIRANO
+### ✅ ADDITIONALLY IMPLEMENTED
 
-- [x] 11 Database tabela sa proper schema
+- [x] 11 Database tables with proper schema
 - [x] Global Exception Handling
-- [x] Input Validation sa detaljnim error message-ima
-- [x] Feign Clients za inter-service komunikaciju
+- [x] Input Validation with detailed error messages
+- [x] Feign Clients for inter-service communication
 - [x] Comprehensive Documentation
 - [x] Postman Collection
 
 ---
 
-## 🎯 KOMPLEKSNE OPERACIJE
+## 🎯 COMPLEX OPERATIONS
 
-### 1. Probabilistički Mečevi (Fight Service)
+### 1. Probabilistic Fights (Fight Service)
 ```
-Formula: Osnovna šansa + Experience bonus + Win ratio bonus
-Simulacija: random(0-100) vs Fighter1 šansa
-Rezultat: Random pobednik sa KO/SUBMISSION/DECISION
+Formula: Base chance + Experience bonus + Win ratio bonus
+Simulation: random(0-100) vs Fighter1 chance
+Result: Random winner with KO/SUBMISSION/DECISION
 ```
 
 ### 2. Bracket Generation (Tournament Service)
 ```
-KNOCKOUT format sa pairing-om učesnika
-Round 1: 8 → 4 mečka
-Round 2: 4 → 2 mečka
-Round 3: 2 → 1 mečko (FINALE)
+KNOCKOUT format with participant pairing
+Round 1: 8 → 4 fights
+Round 2: 4 → 2 fights
+Round 3: 2 → 1 fight (FINAL)
 ```
 
 ### 3. Rating Calculation (Statistics Service)
 ```
 Rating = (wins × 10) + (skill × 5) + (years × 2)
-Ranking = Sort po rating, dodeli rank 1, 2, 3...
+Ranking = Sort by rating, assign rank 1, 2, 3...
 Win % = (wins / total) × 100
 ```
 
 ---
 
-## 💻 TEHNOLOŠKI STACK
+## 💻 TECHNOLOGY STACK
 
-| Komponenta | Verzija |
+| Component | Version |
 |-----------|---------|
 | Java | 21 |
 | Spring Boot | 4.0.3 |
@@ -136,66 +136,66 @@ Win % = (wins / total) × 100
 
 ## 🚀 QUICK START
 
-### Za Brz Start (5 minuta)
+### For Fast Start (5 minutes)
 
 ```bash
-# 1. Build sve
+# 1. Build all
 mvn clean install -DskipTests
 
-# 2. Docker build i run
+# 2. Docker build and run
 docker-compose build
 docker-compose up
 
-# 3. Otidi na http://localhost:8765
+# 3. Go to http://localhost:8765
 ```
 
-### Za Lokalni Setup (8 terminala)
+### For Local Setup (8 terminals)
 
 ```bash
 # Terminal 1: MySQL
 mysql -u root -p < database.sql
 
-# Terminal 2-8: Pokreni servise
+# Terminal 2-8: Start services
 cd eureka-server && mvn spring-boot:run
 cd config-server && mvn spring-boot:run
 cd fighter-service && mvn spring-boot:run
-# itd...
+# etc...
 ```
 
-Detalje: [QUICK_START.md](QUICK_START.md)
+Details: [QUICK_START.md](QUICK_START.md)
 
 ---
 
-## 📋 FAJLI & STRUKTURA
+## 📋 FILES & STRUCTURE
 
-### Dokumentacija (8 fajlova)
+### Documentation (8 files)
 - README, API, BUILD, ARCHITECTURE, QUICK_START, PROJECT_SUMMARY, INDEX, CHECKLIST
 
-### Kod (35 Java klase)
-- 4 Business services sa Entity, DTO, Service, Controller
+### Code (35 Java classes)
+- 4 Business services with Entity, DTO, Service, Controller
 - 3 Infrastructure services
 - Global exception handling
 
-### Docker (8 fajlova)
-- 7 Dockerfile-a + docker-compose.yml
+### Docker (8 files)
+- 7 Dockerfiles + docker-compose.yml
 
-### Konfiguracija (7 fajlova)
-- pom.xml parent + 6 service pom-a
-- application.properties za sve servise
+### Configuration (7 files)
+- pom.xml parent + 6 service poms
+- application.properties for all services
 
 ### Database
-- 11 tabela sa proper relationships
+- 11 tables with proper relationships
 
 ### Postman
-- Complete API collection za testing
+- Complete API collection for testing
 
-Detaljnije: [FILE_INVENTORY.md](FILE_INVENTORY.md)
+Details: [FILE_INVENTORY.md](FILE_INVENTORY.md)
 
 ---
 
-## 🧪 TESTIRANJE
+## 🧪 TESTING
 
-### API Primer:
+### API Example:
 
 ```bash
 # 1. Login
@@ -203,61 +203,61 @@ curl -X POST http://localhost:8765/api/auth/login \
   -H "Content-Type: application/json" \
   -d '{"username":"testuser"}'
 
-# 2. Kreiraj borce
+# 2. Create fighters
 curl -X POST http://localhost:8765/api/fighters \
   -H "Authorization: Bearer TOKEN" \
   -H "Content-Type: application/json" \
   -d '{...}'
 
-# 3. Rasporedi mečko
+# 3. Schedule fight
 curl -X POST "http://localhost:8765/api/fights/schedule?fighter1Id=1&fighter2Id=2&fightType=EXHIBITION" \
   -H "Authorization: Bearer TOKEN"
 
-# 4. Simuliraj mečko
+# 4. Simulate fight
 curl -X POST http://localhost:8765/api/fights/1/simulate \
   -H "Authorization: Bearer TOKEN"
 
-# 5. Dobij rangove
+# 5. Get rankings
 curl -X GET http://localhost:8765/api/statistics/rankings \
   -H "Authorization: Bearer TOKEN"
 ```
 
-Detaljnije: [API.md](API.md)
+Details: [API.md](API.md)
 
 ---
 
-## 📚 DOKUMENTACIJSKI REDOSLED
+## 📚 DOCUMENTATION READING ORDER
 
-**Za Brzo Razumevanje (1.5 sata):**
+**For Quick Understanding (1.5 hours):**
 1. README.md (10 min)
 2. QUICK_START.md (5 min)
-3. Pokreni sistem (30 min)
-4. API.md - Testiranje (45 min)
+3. Start system (30 min)
+4. API.md - Testing (45 min)
 
-**Za Detaljno Razumevanje (4 sata):**
-1. ARCHITECTURE.md (1 sat)
-2. API.md (1 sat)
+**For Detailed Understanding (4 hours):**
+1. ARCHITECTURE.md (1 hour)
+2. API.md (1 hour)
 3. BUILD.md (30 min)
-4. Praktično testiranje (1.5 sat)
+4. Practical testing (1.5 hours)
 
 ---
 
-## 🏆 REZULTATI
+## 🏆 RESULTS
 
 ```
-✅ Microservices Architecture        KOMPLETAN
-✅ Complex Business Logic             IMPLEMENTIRAN
-✅ API Gateway + Security             FUNKCIONALAN
-✅ Service Discovery                  OPERATIVAN
-✅ Configuration Management           POSTAVLJEN
-✅ Database Integration               11 TABELA
-✅ Docker Containerization            ГОТОВ
+✅ Microservices Architecture        COMPLETE
+✅ Complex Business Logic             IMPLEMENTED
+✅ API Gateway + Security             FUNCTIONAL
+✅ Service Discovery                  OPERATIONAL
+✅ Configuration Management           SET UP
+✅ Database Integration               11 TABLES
+✅ Docker Containerization            READY
 ✅ Error Handling & Validation        COMPREHENSIVE
-✅ Documentation                      DETALJAN
+✅ Documentation                      DETAILED
 ✅ API Testing Capability             POSTMAN READY
 ```
 
-**SISTEM JE SPREMAN ZA:**
+**SYSTEM IS READY FOR:**
 - ✅ Build (`mvn clean install`)
 - ✅ Docker deployment (`docker-compose up`)
 - ✅ Production use
@@ -267,35 +267,35 @@ Detaljnije: [API.md](API.md)
 
 ## 📤 SUBMISSION
 
-Pre nego što podnesite:
+Before submission:
 
 ```bash
 # 1. Build & test
 mvn clean install -DskipTests
 
-# 2. Obriši compiled fajlove
+# 2. Delete compiled files
 mvn clean
 
-# 3. Kreiraj ZIP (bez target/, .git, .idea/)
+# 3. Create ZIP (without target/, .git, .idea/)
 Compress-Archive -Path ./* -DestinationPath Fight_Club.zip -Exclude "target", ".git", ".idea"
 
-# 4. Uploaduj Fight_Club.zip
+# 4. Upload Fight_Club.zip
 ```
 
 ---
 
-## 🎓 ZA PROFESORA
+## 🎓 FOR PROFESSOR
 
-### Što Je Kompleksno:
+### What Is Complex:
 
-1. **Probabilistički Algoritam** (Fight Service)
-   - Koristi Feign za inter-service komunikaciju
-   - Dinamički izračunava šanse na osnovu 3 faktora
-   - Simulacija koristi random sa probabilističkim distribucijom
+1. **Probabilistic Algorithm** (Fight Service)
+   - Uses Feign for inter-service communication
+   - Dynamically calculates chances based on 3 factors
+   - Simulation uses random with probabilistic distribution
 
 2. **Bracket Generation** (Tournament Service)
-   - Automatski generiše KNOCKOUT strukturu
-   - Dinamički pairing na osnovu broja učesnika
+   - Automatically generates KNOCKOUT structure
+   - Dynamic pairing based on number of participants
 
 3. **Rating Calculation** (Statistics Service)
    - Kompleksna formula sa više faktora

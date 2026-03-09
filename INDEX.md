@@ -1,77 +1,77 @@
-# 📚 DOKUMENTACIJSKI INDEX
+# 📚 DOCUMENTATION INDEX
 
-Kompletan pregled sve dokumentacije i resursa za Fight Club sistem.
-
----
-
-## 🚀 Početni Koraci
-
-### Za Brzi Start (5 minuta)
-👉 Čitaj: [QUICK_START.md](QUICK_START.md)
-- Najjednostavnije instrukcije
-- Korak-po-korak
-- Za lokalni setup ili Docker
-
-### Za Detaljno Razumevanje
-👉 Čitaj redom:
-1. [README.md](README.md) - Opšti pregled
-2. [ARCHITECTURE.md](ARCHITECTURE.md) - Kako sistem radi
-3. [API.md](API.md) - Svi endpoint-i
-4. [BUILD.md](BUILD.md) - Build i deployment
+Complete overview of all documentation and resources for the Fight Club system.
 
 ---
 
-## 📋 Dokumentacija po Temi
+## 🚀 Getting Started
 
-### 1. 🏠 Opšte Informacije
-| Dokument | Svrha |
-|----------|-------|
-| [README.md](README.md) | Početni pregled, lokalni setup, Docker |
-| [PROJECT_SUMMARY.md](PROJECT_SUMMARY.md) | Kompletna summary svega |
-| [QUICK_START.md](QUICK_START.md) | Brzi start u 5 minuta |
+### For Quick Start (5 minutes)
+👉 Read: [QUICK_START.md](QUICK_START.md)
+- Simplest instructions
+- Step-by-step
+- For local or Docker setup
 
-### 2. 🏗️ Arhitektura & Dizajn
-| Dokument | Svrha |
-|----------|-------|
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Sistemska arhitektura, data flows, servisi |
-| Dijagrams | Service topology, database schema |
-| Komunikacija | Feign, Eureka, Config Server |
+### For Detailed Understanding
+👉 Read in order:
+1. [README.md](README.md) - General overview
+2. [ARCHITECTURE.md](ARCHITECTURE.md) - How the system works
+3. [API.md](API.md) - All endpoints
+4. [BUILD.md](BUILD.md) - Build and deployment
 
-### 3. 🔌 API Dokumentacija
-| Dokument | Svrha |
-|----------|-------|
-| [API.md](API.md) | Svi REST endpoint-i sa primeri |
+---
+
+## 📋 Documentation by Topic
+
+### 1. 🏠 General Information
+| Document | Purpose |
+|----------|---------|
+| [README.md](README.md) | Initial overview, local setup, Docker |
+| [PROJECT_SUMMARY.md](PROJECT_SUMMARY.md) | Complete summary of everything |
+| [QUICK_START.md](QUICK_START.md) | Quick start in 5 minutes |
+
+### 2. 🏗️ Architecture & Design
+| Document | Purpose |
+|----------|---------|
+| [ARCHITECTURE.md](ARCHITECTURE.md) | System architecture, data flows, services |
+| Diagrams | Service topology, database schema |
+| Communication | Feign, Eureka, Config Server |
+
+### 3. 🔌 API Documentation
+| Document | Purpose |
+|----------|---------|
+| [API.md](API.md) | All REST endpoints with examples |
 | Categorized Endpoints | Fighter, Fight, Tournament, Statistics |
-| [Fight_Club_API.postman_collection.json](Fight_Club_API.postman_collection.json) | Postman collection (import direktno) |
-| Error Codes | Svi mogući HTTP status kodovi |
+| [Fight_Club_API.postman_collection.json](Fight_Club_API.postman_collection.json) | Postman collection (import directly) |
+| Error Codes | All possible HTTP status codes |
 
 ### 4. 🔨 Build & Deployment
-| Dokument | Svrha |
-|----------|-------|
-| [BUILD.md](BUILD.md) | Maven build, Docker, testiranje |
-| Docker Instrukcije | docker-compose up, logs, debugging |
-| Submissions | Kako spakirati za predaju |
+| Document | Purpose |
+|----------|---------|
+| [BUILD.md](BUILD.md) | Maven build, Docker, testing |
+| Docker Instructions | docker-compose up, logs, debugging |
+| Submissions | How to package for submission |
 
-### 5. 🎯 Kompleksne Operacije
-| Operacija | Fajl | Linija |
-|-----------|------|-------|
-| Probabilistički Mečevi | [ARCHITECTURE.md](ARCHITECTURE.md#5) | "#5 Tok Kompleksne Operacije" |
-| Bracket Generation | [API.md](API.md) | "#4.7 Generiši Bracket" |
+### 5. 🎯 Complex Operations
+| Operation | File | Location |
+|-----------|------|---------|
+| Probabilistic Fights | [ARCHITECTURE.md](ARCHITECTURE.md#5) | "#5 Complex Operations Flow" |
+| Bracket Generation | [API.md](API.md) | "#4.7 Generate Bracket" |
 | Rating Calculation | [API.md](API.md) | "#5 Statistics Service" |
 
 ---
 
-## 🗂️ Projektna Struktura
+## 🗂️ Project Structure
 
 ```
 Fight_club_rzk/
-├── README.md                          ← Počnite ovde!
-├── QUICK_START.md                     ← Brzi start
-├── BUILD.md                           ← Build instrukcije
+├── README.md                          ← Start here!
+├── QUICK_START.md                     ← Quick start
+├── BUILD.md                           ← Build instructions
 ├── API.md                             ← API reference
-├── ARCHITECTURE.md                    ← Sistemska arhitektura
-├── PROJECT_SUMMARY.md                 ← Kompletan summary
-├── INDEX.md                           ← Ovaj fajl (navigacija)
+├── ARCHITECTURE.md                    ← System architecture
+├── PROJECT_SUMMARY.md                 ← Complete summary
+├── INDEX.md                           ← This file (navigation)
 ├── Fight_Club_API.postman_collection.json  ← Postman import
 │
 ├── [4 MICROSERVICES]
@@ -94,109 +94,109 @@ Fight_club_rzk/
 
 ---
 
-## 🎓 Učenje & Razumevanje
+## 🎓 Learning & Understanding
 
-### Ako Tebi Trebam Odgovor na:
+### If You Need Answer to:
 
-**"Kako da pokrenemo sistem?"**
+**"How do we start the system?"**
 → [QUICK_START.md](QUICK_START.md)
 
-**"Koji su svi endpoint-i dostupni?"**
-→ [API.md](API.md) - Kompletan pregled sa primeri
+**"What are all the available endpoints?"**
+→ [API.md](API.md) - Complete overview with examples
 
-**"Kako rade mečevi i šanse?"**
-→ [ARCHITECTURE.md](ARCHITECTURE.md#2) - Sekcija "Fight Service"
-→ [API.md](API.md#34) - "Simuliraj Mečko"
+**"How do fights and chances work?"**
+→ [ARCHITECTURE.md](ARCHITECTURE.md#2) - Section "Fight Service"
+→ [API.md](API.md#34) - "Simulate Fight"
 
-**"Kako se generiše turnir bracket?"**
+**"How is the tournament bracket generated?"**
 → [ARCHITECTURE.md](ARCHITECTURE.md#2) - "Tournament Service"
-→ [API.md](API.md#47) - "Generiši Bracket"
+→ [API.md](API.md#47) - "Generate Bracket"
 
-**"Kako se rangiraju borci?"**
+**"How are fighters ranked?"**
 → [ARCHITECTURE.md](ARCHITECTURE.md#2) - "Statistics Service"
-→ [API.md](API.md#5) - "Statistics Sekcija"
+→ [API.md](API.md#5) - "Statistics Section"
 
-**"Kako je sistem arhitekturiran?"**
-→ [ARCHITECTURE.md](ARCHITECTURE.md) - Kompletan pregled
+**"How is the system architected?"**
+→ [ARCHITECTURE.md](ARCHITECTURE.md) - Complete overview
 
-**"Kako fejlam srediti build greške?"**
+**"How do I fix build errors?"**
 → [BUILD.md](BUILD.md#7) - "Common Issues"
 
-**"Kako da testiram u Postman-u?"**
+**"How do I test in Postman?"**
 → [Fight_Club_API.postman_collection.json](Fight_Club_API.postman_collection.json)
-→ [API.md](API.md) - "Testing sa Postman-om"
+→ [API.md](API.md) - "Testing with Postman"
 
 ---
 
-## 🔍 Brza Pretraga
+## 🔍 Quick Search
 
-### Po Microservices
+### By Microservices
 
 **Fighter Service (8001)**
-- README.md → Sekcija "Fighter Service"
-- ARCHITECTURE.md → Sekcija "#2 Microservices"
-- API.md → Sekcija "#2 FIGHTER SERVICE"
+- README.md → Section "Fighter Service"
+- ARCHITECTURE.md → Section "#2 Microservices"
+- API.md → Section "#2 FIGHTER SERVICE"
 
-**Fight Service (8002)** - KOMPLEKSNA!
-- README.md → "Kompleksne Operacije"
-- ARCHITECTURE.md → "Fight Service" sa probabilističkim algoritmom
+**Fight Service (8002)** - COMPLEX!
+- README.md → "Complex Operations"
+- ARCHITECTURE.md → "Fight Service" with probabilistic algorithm
 - API.md → "#3 FIGHT SERVICE"
 
-**Tournament Service (8003)** - KOMPLEKSNA!
-- README.md → "Turniri sa automatskim bracket"
-- ARCHITECTURE.md → "Tournament Service" sa algoritmom
+**Tournament Service (8003)** - COMPLEX!
+- README.md → "Tournaments with automatic bracket"
+- ARCHITECTURE.md → "Tournament Service" with algorithm
 - API.md → "#4 TOURNAMENT SERVICE"
 
-**Statistics Service (8004)** - KOMPLEKSNA!
-- ARCHITECTURE.md → "Statistics Service" sa rating formulom
+**Statistics Service (8004)** - COMPLEX!
+- ARCHITECTURE.md → "Statistics Service" with rating formula
 - API.md → "#5 STATISTICS SERVICE"
 
 ---
 
-## 💾 Baza Podataka
+## 💾 Database
 
-**Šema:**
-→ [DATABASE.md](database.sql) - 11 tabela
+**Schema:**
+→ [DATABASE.md](database.sql) - 11 tables
 
-**Po Servisu:**
-- Fighter: 3 tabele
-- Fight: 3 tabele
-- Tournament: 3 tabele
-- Statistics: 2 tabele
+**By Service:**
+- Fighter: 3 tables
+- Fight: 3 tables
+- Tournament: 3 tables
+- Statistics: 2 tables
 
-**Dijagram:**
-→ [ARCHITECTURE.md](ARCHITECTURE.md#3) - "#3 Baza Podataka"
+**Diagram:**
+→ [ARCHITECTURE.md](ARCHITECTURE.md#3) - "#3 Database"
 
 ---
 
 ## 🐳 Docker
 
-**Komande:**
-→ [QUICK_START.md](QUICK_START.md) - "Sa Docker-om"
-→ [BUILD.md](BUILD.md) - "#3 Docker Build" i "#4 Docker Run"
+**Commands:**
+→ [QUICK_START.md](QUICK_START.md) - "With Docker"
+→ [BUILD.md](BUILD.md) - "#3 Docker Build" and "#4 Docker Run"
 
-**Topologija:**
-→ [ARCHITECTURE.md](ARCHITECTURE.md#8) - "#8 Deployment Topologija"
+**Topology:**
+→ [ARCHITECTURE.md](ARCHITECTURE.md#8) - "#8 Deployment Topology"
 
 **docker-compose.yml:**
-→ [docker-compose.yml](docker-compose.yml) - 7 servisa + MySQL
+→ [docker-compose.yml](docker-compose.yml) - 7 services + MySQL
 
 ---
 
 ## 🔐 JWT & Security
 
-**Kako radi:**
-→ [ARCHITECTURE.md](ARCHITECTURE.md#5) - "API Gateway sekcija"
+**How it works:**
+→ [ARCHITECTURE.md](ARCHITECTURE.md#5) - "API Gateway section"
 
-**Primeri:**
-→ [API.md](API.md#1) - "Autentifikacija"
+**Examples:**
+→ [API.md](API.md#1) - "Authentication"
 
 **Endpoints:**
-→ [API.md](API.md#1) - "Login" i "Validate Token"
+→ [API.md](API.md#1) - "Login" and "Validate Token"
 
 ---
 
-## 🧪 Testiranje
+## 🧪 Testing
 
 **Sa Postman-om:**
 → [API.md](API.md) - Dno sekcije "Testing sa Postman-om"

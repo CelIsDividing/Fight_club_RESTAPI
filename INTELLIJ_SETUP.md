@@ -1,58 +1,58 @@
-# 🚀 POKRETANJE U INTELLIJ IDEA-U
+# 🚀 RUNNING IN INTELLIJ IDEA
 
-Detaljne instrukcije za pokretanje Fight Club projekta u IntelliJ IDEA.
-
----
-
-## 1️⃣ OTVARANJE PROJEKTA
-
-### Korak 1: Otvori IntelliJ IDEA
-
-1. Pokreni IntelliJ
-2. Izaberi **File → Open** (ili **File → New → Project from Existing Sources**)
-3. Navigiraj do: `c:\Users\krist\Documents\Fakultet\Fight_club_rzk`
-4. Klikni **Open**
-
-### Korak 2: Čekaj Indexiranje
-
-IntelliJ će:
-- ✅ Učitati `pom.xml` (detektuj Maven projekat)
-- ✅ Automatski preuzeti dependencies
-- ✅ Indeksirati kod (~2 minuta)
-
-**Čekaj zelenu statusnu liniju na dnu** ("Indexing completed")
+Detailed instructions for running the Fight Club project in IntelliJ IDEA.
 
 ---
 
-## 2️⃣ KONFIGURACIJA JAVA SDK-a
+## 1️⃣ OPENING THE PROJECT
 
-### Provera Java Verzije
+### Step 1: Open IntelliJ IDEA
+
+1. Launch IntelliJ
+2. Select **File → Open** (or **File → New → Project from Existing Sources**)
+3. Navigate to: `c:\Users\krist\Documents\Fakultet\Fight_club_rzk`
+4. Click **Open**
+
+### Step 2: Wait for Indexing
+
+IntelliJ will:
+- ✅ Load `pom.xml` (detect Maven project)
+- ✅ Automatically download dependencies
+- ✅ Index the code (~2 minutes)
+
+**Wait for the green status bar at the bottom** ("Indexing completed")
+
+---
+
+## 2️⃣ JAVA SDK CONFIGURATION
+
+### Checking Java Version
 
 1. **File → Project Structure** (Ctrl + Alt + Shift + S)
-2. Levo klikni na **Project**
-3. Proverite:
-   - **SDK** → Trebalo bi "21" ili novije
-   - Ako nema → klikni **Edit** → **Add SDK** → **Download JDK**
-   - Izaberi **Amazon Corretto 21** ili **Oracle JDK 21**
-   - Klikni **Download → OK**
+2. Click on **Project** in the left panel
+3. Verify:
+   - **SDK** → Should be "21" or newer
+   - If missing → Click **Edit** → **Add SDK** → **Download JDK**
+   - Select **Amazon Corretto 21** or **Oracle JDK 21**
+   - Click **Download → OK**
 
 ---
 
-## 3️⃣ POKRETANJE SERVISA U INTELLIJ-U
+## 3️⃣ RUNNING SERVICES IN INTELLIJ
 
-### ✅ Najjednostavnije: Koristi Maven Run Configurations
+### ✅ Simplest Method: Use Maven Run Configurations
 
-#### Korak 1: Konfiguracija za Eureka Server
+#### Step 1: Configuration for Eureka Server
 
 1. **Run → Edit Configurations** (Ctrl + Alt + Shift + D)
-2. Klikni **+** → Izaberi **Maven**
-3. Popuni:
+2. Click **+** → Select **Maven**
+3. Fill in:
    - **Name**: `Eureka Server`
    - **Run**: `cd eureka-server && mvn spring-boot:run`
    - **Working directory**: `$ProjectFileDir$`
-   - Klikni **OK**
+   - Click **OK**
 
-4. Kreiraj još 6 konfiguracija za sve servise:
+4. Create 6 more configurations for all services:
    - **Config Server**: `cd config-server && mvn spring-boot:run`
    - **Fighter Service**: `cd fighter-service && mvn spring-boot:run`
    - **Fight Service**: `cd fight-service && mvn spring-boot:run`
@@ -60,56 +60,56 @@ IntelliJ će:
    - **Statistics Service**: `cd statistics-service && mvn spring-boot:run`
    - **API Gateway**: `cd api-gateway && mvn spring-boot:run`
 
-**Ili direktnije:**
+**Or more directly:**
 
-#### Korak 2: Pokreni direktno iz Main klase
+#### Step 2: Run directly from the Main class
 
-1. Desno klikni na fajl:
+1. Right-click on the file:
    - `eureka-server/src/main/java/.../EurekaServerApplication.java`
-2. Izaberi **Run 'EurekaServerApplication'**
-3. **Čekaj da se pokrene** (~15 sekundi)
+2. Select **Run 'EurekaServerApplication'**
+3. **Wait for it to start** (~15 seconds)
 
-**Idealno - Eureka bi trebalo videti na `http://localhost:8761`**
+**Ideally - Eureka should be visible at `http://localhost:8761`**
 
 ---
 
-## 4️⃣ POKRETANJE SVI SERVISA REDOSLEDOM
+## 4️⃣ RUNNING ALL SERVICES IN ORDER
 
-### Redosled Pokretanja:
+### Startup Order:
 
 ```
-1. ✅ Eureka Server (8761)         [obavezno prvo]
-   ↓ (čekaj 10 sekundi)
+1. ✅ Eureka Server (8761)         [mandatory first]
+   ↓ (wait 10 seconds)
 
-2. ✅ Config Server (8888)         [čekaj da se registruje]
-   ↓ (čekaj 10 sekundi)
+2. ✅ Config Server (8888)         [wait to register]
+   ↓ (wait 10 seconds)
 
 3. ✅ Fighter Service (8001)
 4. ✅ Fight Service (8002)
 5. ✅ Tournament Service (8003)
 6. ✅ Statistics Service (8004)
-   ↓ (čekaj da se svi registruju - 30 sekundi)
+   ↓ (wait for all to register - 30 seconds)
 
-7. ✅ API Gateway (8765)           [zadnje jer zavisi od svih]
+7. ✅ API Gateway (8765)           [last as it depends on all]
 ```
 
-### Kako Pokrenuti Svaki Servis:
+### How to Run Each Service:
 
-#### Verzija 1: Kroz IntelliJ UI
+#### Option 1: Through IntelliJ UI
 
-1. **View → Tool Windows → Services** (ili Alt + 8)
-2. Vidiš sve Spring servise
-3. Desno klikni na servis → **Run**
+1. **View → Tool Windows → Services** (or Alt + 8)
+2. See all Spring services
+3. Right-click on service → **Run**
 
-#### Verzija 2: Kroz Main Klase
+#### Option 2: Through Main Classes
 
-1. Nađi se u `src/main/java` za svaki servis
-2. Desno klikni na `*Application.java` → **Run '...'**
+1. Navigate to `src/main/java` for each service
+2. Right-click on `*Application.java` → **Run '...'**
 
-#### Verzija 3: Terminal u IntelliJ-u
+#### Option 3: Terminal in IntelliJ
 
 1. **View → Tool Windows → Terminal** (Alt + F12)
-2. Pokreni u različitim terminalima:
+2. Run in different terminals:
 
 ```bash
 # Terminal 1: Eureka
@@ -124,16 +124,16 @@ mvnw spring-boot:run
 cd ../fighter-service
 mvnw spring-boot:run
 
-# (itd za ostale)
+# (etc for others)
 
-# Terminal 7: API Gateway (ZADNJE)
+# Terminal 7: API Gateway (LAST)
 cd ../api-gateway
 mvnw spring-boot:run
 ```
 
 ---
 
-## 5️⃣ PROVERA DA LI SERVISI RADE
+## 5️⃣ VERIFYING SERVICES ARE RUNNING
 
 ### Eureka Dashboard
 
@@ -141,7 +141,7 @@ mvnw spring-boot:run
 http://localhost:8761
 ```
 
-Trebalo bi videti sve registrovane servise:
+You should see all registered services:
 - ✅ FIGHTER-SERVICE
 - ✅ FIGHT-SERVICE
 - ✅ TOURNAMENT-SERVICE
@@ -162,16 +162,16 @@ http://localhost:8765
 
 ---
 
-## 6️⃣ TESTIRANJE API-JA U INTELLIJ-U
+## 6️⃣ TESTING THE API IN INTELLIJ
 
-### Koristi Ugrađeni HTTP Client
+### Use the Built-in HTTP Client
 
-#### Korak 1: Kreiraj `.http` fajl
+#### Step 1: Create a `.http` file
 
 1. **File → New → HTTP Request**
-2. Ili jednostavno napravi `test.http` u root foldera
+2. Or simply create `test.http` in the root folder
 
-#### Korak 2: Napiši zahtev
+#### Step 2: Write a request
 
 ```http
 ### 1. Login
@@ -182,7 +182,7 @@ Content-Type: application/json
   "username": "testuser"
 }
 
-### 2. Kreiraj Borca
+### 2. Create a Fighter
 POST http://localhost:8765/api/fighters
 Authorization: Bearer eyJhbGciOiJIUzUxMiJ9...
 Content-Type: application/json
@@ -196,80 +196,80 @@ Content-Type: application/json
   "skillLevel": 8
 }
 
-### 3. Dobij sve Borce
+### 3. Get All Fighters
 GET http://localhost:8765/api/fighters
 Authorization: Bearer eyJhbGciOiJIUzUxMiJ9...
 
-### 4. Rasporedi Mečko
+### 4. Schedule a Fight
 POST http://localhost:8765/api/fights/schedule?fighter1Id=1&fighter2Id=2&fightType=EXHIBITION
 Authorization: Bearer eyJhbGciOiJIUzUxMiJ9...
 
-### 5. Simuliraj Mečko ⚡
+### 5. Simulate a Fight ⚡
 POST http://localhost:8765/api/fights/1/simulate
 Authorization: Bearer eyJhbGciOiJIUzUxMiJ9...
 
-### 6. Dobij Rankings
+### 6. Get Rankings
 GET http://localhost:8765/api/statistics/rankings
 Authorization: Bearer eyJhbGciOiJIUzUxMiJ9...
 ```
 
-#### Korak 3: Pokreni zahteve
+#### Step 3: Run the requests
 
-- Klikni **Play** dugme pored zahteva
-- Rezultat će se videti u panel-u desno
+- Click the **Play** button next to the request
+- Results will appear in the panel on the right
 
 ---
 
-## 7️⃣ RUN KONFIGURACIJA - NAPREDNO
+## 7️⃣ RUN CONFIGURATION - ADVANCED
 
-### All-in-One: Pokreni Sve Odjednom
+### All-in-One: Run All Services at Once
 
 1. **Run → Edit Configurations**
-2. Klikni **+** → **Compound**
-3. Naziv: `All Services`
-4. Dodaj sve servise redosledom
-5. Klikni **OK**
-6. **Run → All Services** ili Shift + F10
+2. Click **+** → **Compound**
+3. Name: `All Services`
+4. Add all services in order
+5. Click **OK**
+6. **Run → All Services** or Shift + F10
 
 ---
 
 ## 8️⃣ DEBUGGING
 
-### Ako Servis Faila:
+### If a Service Fails:
 
-#### Korak 1: Vidi Error Log
+#### Step 1: View Error Log
 
-1. Desno klikni na servis u Services panelu
-2. Klikni **Edit Configuration**
-3. Vidi "Output" tab
+1. Right-click on service in Services panel
+2. Click **Edit Configuration**
+3. View the "Output" tab
 
-#### Korak 2: Postavi Breakpoint
+#### Step 2: Set a Breakpoint
 
 ```
-1. Klikni na liniji broja u kodu
-2. Pokreni servis u Debug modu (Shift + F9)
-3. Kada kod dosegne breakpoint, pauzira se
+1. Click on the line number in the code
+2. Run the service in Debug mode (Shift + F9)
+3. When the code reaches the breakpoint, it will pause
 ```
 
-#### Korak 3: Common Greške
+#### Step 3: Common Errors
 
 - **"Port 8761 already in use"**
-  - Drugi servis je već na tom portu
-  - Vidi [BUILD.md](BUILD.md#7)
+  - Another service is already on that port
+  - See [BUILD.md](BUILD.md#7)
 
 - **"Cannot connect to Config Server"**
-  - Config Server mora biti pokrenuta PRVI
-  - Čekaj da vidis "Started ConfigServerApplication"
+  - Config Server must be started FIRST
+  - Wait to see "Started ConfigServerApplication"
 
 - **"Feign client not found"**
-  - Eureka nije pokrenuta
-  - Vidi Eureka dashboard na 8761
+  - Eureka is not running
+  - Check Eureka dashboard at 8761
 
 ---
 
-## 9️⃣ KEYBOARD SHORTCUTS U INTELLIJ-U
+## 9️⃣ INTELLIJ KEYBOARD SHORTCUTS
 
-| Akcija | Shortcut |
+| Action | Shortcut |
 |--------|----------|
 | Run | Shift + F10 |
 | Debug | Shift + F9 |
@@ -283,48 +283,48 @@ Authorization: Bearer eyJhbGciOiJIUzUxMiJ9...
 
 ---
 
-## 🔟 PUNO KORISTAN PANEL-I
+## 🔟 VERY USEFUL PANELS
 
 ### Services Panel (Alt + 8)
-- Vidiš sve Spring servise
-- Jednostavno start/stop
+- See all Spring services
+- Easy start/stop
 
 ### Terminal (Alt + F12)
-- Direktno pokreni Maven komande
-- Više terminala odjednom
+- Run Maven commands directly
+- Multiple terminals at once
 
 ### Run/Debug Console
-- Vidis logove u realnom vremenu
-- Može se pretraživati
+- View logs in real time
+- Can be searched
 
 ### Database Tool
-- Konektuj se na MySQL
-- Proverite tabele i podatke
+- Connect to MySQL
+- Check tables and data
 
 ---
 
-## 🎯 KOMPLETAN WORKFLOW
+## 🎯 COMPLETE WORKFLOW
 
 ```
-1. Otvori IntelliJ
+1. Open IntelliJ
    └─ File → Open → Fight_club_rzk folder
 
-2. Čekaj Indexiranje
+2. Wait for Indexing
    └─ Status bar → "Indexing completed"
 
-3. Pokreni Redosledom:
+3. Run in Order:
    
    Terminal 1:
    └─ cd eureka-server
    └─ .\mvnw spring-boot:run
-   └─ Čekaj "... started on port 8761"
+   └─ Wait "... started on port 8761"
    
    Terminal 2:
    └─ cd config-server
    └─ .\mvnw spring-boot:run
-   └─ Čekaj "... started on port 8888"
+   └─ Wait "... started on port 8888"
    
-   Terminal 3-6: (igra redosled)
+   Terminal 3-6: (any order)
    └─ fighter-service (8001)
    └─ fight-service (8002)
    └─ tournament-service (8003)
@@ -333,49 +333,49 @@ Authorization: Bearer eyJhbGciOiJIUzUxMiJ9...
    Terminal 7:
    └─ api-gateway
    └─ .\mvnw spring-boot:run
-   └─ Čekaj "... started on port 8765"
+   └─ Wait "... started on port 8765"
 
-4. Proverite Servise
+4. Check Services
    └─ http://localhost:8761 (Eureka)
    
-5. Testiraj API
-   └─ Kreiraj test.http
-   └─ Pokreni zahteve via HTTP Client
+5. Test API
+   └─ Create test.http
+   └─ Run requests via HTTP Client
    
-6. Vidiš Rezultate
-   └─ API responses u IntelliJ-u
+6. View Results
+   └─ API responses in IntelliJ
 ```
 
 ---
 
-## 💡 SAVETI
+## 💡 TIPS
 
-### Za Brži Development:
+### For Faster Development:
 
-1. **Koristi "Hot Reload"**
-   - Promenite kod
-   - Pritisnite Ctrl + Shift + F10
-   - Servis će se restartovati bez manual pokretanja
+1. **Use "Hot Reload"**
+   - Change code
+   - Press Ctrl + Shift + F10
+   - Service will restart without manual startup
 
-2. **Watch Files** (Alt + F12 u Terminalu)
+2. **Watch Files** (Alt + F12 in Terminal)
    ```bash
    mvnw spring-boot:run -DwatchFiles
    ```
-   - Automatski restarta na promeni koda
+   - Automatically restarts on code change
 
-3. **Logujem Napolje**
-   - Postavi breakpoints
-   - Korisiti "Evaluate Expression" (Ctrl + F8)
-   - Debug sa System.out.println()
+3. **Debugging Tips**
+   - Set breakpoints
+   - Use "Evaluate Expression" (Ctrl + F8)
+   - Debug with System.out.println()
 
-4. **Vidi Dependency Tree**
-   - Desno klikni pom.xml → **Analyze → Show Dependencies**
+4. **View Dependency Tree**
+   - Right-click pom.xml → **Analyze → Show Dependencies**
 
 ---
 
-## 📊 VIDIM ALL RUNNING SERVICES
+## 📊 SEE ALL RUNNING SERVICES
 
-U **Services** panelu (Alt + 8):
+In the **Services** panel (Alt + 8):
 
 ```
 ▶ Spring Boot Apps
@@ -387,7 +387,7 @@ U **Services** panelu (Alt + 8):
   ├─ ✅ StatisticsServiceApplication (8004)
   └─ ✅ ApiGatewayApplication (8765)
 
-Svaki sa status:
+Each with status:
 🟢 RUNNING
 ⏸️ STOPPED
 🔴 FAILED
@@ -397,21 +397,21 @@ Svaki sa status:
 
 ## 🎉 READY TO GO!
 
-Sada imas kompletan Fight Club sistem pokrenuta u IntelliJ-u:
+Now you have the complete Fight Club system running in IntelliJ:
 
-✅ Svi servisi pokrenut
-✅ Eureka pokazuje sve registrovane servise
-✅ API Gateway na 8765 radi
-✅ HTTP Client u IntelliJ-u za testiranje
-✅ Logovi dostupni u realnom vremenu
+✅ All services running
+✅ Eureka shows all registered services
+✅ API Gateway at 8765 working
+✅ HTTP Client in IntelliJ for testing
+✅ Logs available in real time
 
 ---
 
-**Sledeće korake:**
+**Next steps:**
 
-1. Proverite [QUICK_START.md](QUICK_START.md) za API primere
-2. Kreiraj `.http` fajl i testiraj sve endpoint-e
-3. Vidiš rezultate u IntelliJ-u
-4. Kreniraj kreiranjem borca i simulacijom mečka!
+1. Check [QUICK_START.md](QUICK_START.md) for API examples
+2. Create `.http` file and test all endpoints
+3. See results in IntelliJ
+4. Start by creating a fighter and simulating a fight!
 
-Sretno! 🚀
+Good luck! 🚀

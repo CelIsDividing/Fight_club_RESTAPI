@@ -1,12 +1,12 @@
 # QUICK START GUIDE
 
-Najbrži način da pokrneš Fight Club sistem u 5 minuta.
+The fastest way to start the Fight Club system in 5 minutes.
 
-## Za Lokalnu Razvojnu Okruženju (bez Docker-a)
+## Local Development Environment (without Docker)
 
 ### Terminal 1: MySQL
 ```bash
-# Otvori MySQL i kreiraj bazu
+# Open MySQL and create database
 mysql -u root -p
 password: (enter)
 
@@ -21,7 +21,7 @@ exit;
 cd c:\Users\krist\Documents\Fakultet\Fight_club_rzk\eureka-server
 mvn spring-boot:run
 ```
-Čekaj da vidiš: `Eureka Server started`
+Wait to see: `Eureka Server started`
 
 ### Terminal 3: Config Server
 ```bash
@@ -59,11 +59,11 @@ cd c:\Users\krist\Documents\Fakultet\Fight_club_rzk\api-gateway
 mvn spring-boot:run
 ```
 
-**Čekaj da vidiš: Tomcat started on port 8765**
+**Wait to see: Tomcat started on port 8765**
 
 ---
 
-## Sa Docker-om (Preporučeno)
+## With Docker (Recommended)
 
 ### 1. Build
 ```bash
@@ -81,15 +81,15 @@ docker-compose build
 docker-compose up
 ```
 
-Čekaj 30 sekundi da se sve pokrene.
+Wait 30 seconds for everything to start.
 
 ---
 
-## Testiranje
+## Testing
 
-### 1. Dobij Token
+### 1. Get Token
 ```bash
-# U Postman-u ili curl-u:
+# In Postman or curl:
 POST http://localhost:8765/api/auth/login
 Content-Type: application/json
 
@@ -98,9 +98,9 @@ Content-Type: application/json
 }
 ```
 
-Kopiriaj `token` vrednost.
+Copy the `token` value.
 
-### 2. Kreiraj Borca
+### 2. Create Fighter
 ```bash
 POST http://localhost:8765/api/fighters
 Authorization: Bearer <PASTE_TOKEN_HERE>
@@ -116,9 +116,9 @@ Content-Type: application/json
 }
 ```
 
-Zapamti ID (bi trebalo da bude `1`).
+Remember the ID (should be `1`).
 
-### 3. Kreiraj Drugog Borca
+### 3. Create Second Fighter
 ```bash
 POST http://localhost:8765/api/fighters
 Authorization: Bearer <TOKEN>
@@ -134,70 +134,70 @@ Content-Type: application/json
 }
 ```
 
-Zapamti ID (bi trebalo da bude `2`).
+Remember the ID (should be `2`).
 
-### 4. Rasporedi Mečko
+### 4. Schedule Fight
 ```bash
 POST http://localhost:8765/api/fights/schedule?fighter1Id=1&fighter2Id=2&fightType=EXHIBITION
 Authorization: Bearer <TOKEN>
 ```
 
-Zapamti ID mečka (bi trebalo da bude `1`).
+Remember the fight ID (should be `1`).
 
-### 5. Simuliraj Mečko (KOMPLEKSNA OPERACIJA!)
+### 5. Simulate Fight (COMPLEX OPERATION!)
 ```bash
 POST http://localhost:8765/api/fights/1/simulate
 Authorization: Bearer <TOKEN>
 ```
 
-Vidis rezultat sa:
-- Pobednikom
-- Tipom rezultata (KO, SUBMISSION, DECISION)
-- Detaljnom istorijom mečka
+You see the result with:
+- Winner
+- Result type (KO, SUBMISSION, DECISION)
+- Detailed fight history
 
-### 6. Proveri Rangove
+### 6. Check Rankings
 ```bash
 GET http://localhost:8765/api/statistics/rankings
 Authorization: Bearer <TOKEN>
 ```
 
-Vidis novi ranking sa calculiranim ratingPoints i win percentage!
+You see the new ranking with calculated ratingPoints and win percentage!
 
 ---
 
-## Shortcut Komande
+## Shortcut Commands
 
-### Zar samo Build
+### Just Build
 ```bash
 mvn clean install
 ```
 
-### Samo Docker Build (bez Maven build-a)
+### Just Docker Build (without Maven build)
 ```bash
 docker-compose build
 ```
 
-### Samo Docker Run
+### Just Docker Run
 ```bash
 docker-compose up
 ```
 
-### Docker Run u Background-u
+### Docker Run in Background
 ```bash
 docker-compose up -d
 ```
 
-### Zaustavi Docker
+### Stop Docker
 ```bash
 docker-compose down
 ```
 
-### Vidi Docker Logove
+### View Docker Logs
 ```bash
 docker-compose logs -f api-gateway
 ```
 
-### Obriši sve i počni iznova
+### Delete everything and start over
 ```bash
 docker-compose down -v
 mvn clean
@@ -207,53 +207,53 @@ docker-compose up
 
 ---
 
-## Šta Testiraj
+## What to Test
 
-✅ Login → dobij token
-✅ Kreiraj borca → dobij ID
-✅ Rasporedi mečko → simulacija
-✅ Simuliraj mečko → random pobednik
-✅ Dobij rangove → ažurirani rating points
-✅ Dobij leaderboard → sortiran po pobedama
+✅ Login → get token
+✅ Create fighter → get ID
+✅ Schedule fight → simulate
+✅ Simulate fight → random winner
+✅ Get rankings → updated rating points
+✅ Get leaderboard → sorted by wins
 
 ---
 
-## Česti Problemi
+## Common Issues
 
 **"Port 8761 already in use"**
-- Ubij proces: `lsof -i :8761`
+- Kill process: `lsof -i :8761`
 
 **"Cannot connect to MySQL"**
-- Proveri da li je MySQL pokrenuta
-- Ili koristi Docker MySQL
+- Check if MySQL is running
+- Or use Docker MySQL
 
 **"Feign client not found"**
-- Čekaj da se Eureka pokrene
-- Čekaj da se servisi registruju (30 sekundi)
+- Wait for Eureka to start
+- Wait for services to register (30 seconds)
 
 **"Config not found"**
-- Čekaj Config Server da se pokrene PRVO
+- Wait for Config Server to start FIRST
 
 **"Token expired"**
-- Kreiraj novi token sa login endpoint-om
+- Create new token with login endpoint
 
 ---
 
-## Sledeći Koraci
+## Next Steps
 
-1. ✅ Pokreni sistem
-2. ✅ Testiraj sve endpoint-e
-3. ✅ Kreiranj turnjira i simuliraj mečeve
-4. 📝 Pre submisije: `mvn clean` (obriši target/)
-5. 📦 ZIP projekat
-6. 📤 Uploadaj na assignment platform
+1. ✅ Start system
+2. ✅ Test all endpoints
+3. ✅ Create tournaments and simulate fights
+4. 📝 Before submission: `mvn clean` (delete target/)
+5. 📦 ZIP project
+6. 📤 Upload to assignment platform
 
 ---
 
-## Direktni URLs
+## Direct URLs
 
-| Servis | URL | Status |
-|--------|-----|--------|
+| Service | URL | Status |
+|---------|-----|--------|
 | API Gateway | http://localhost:8765 | Port 8765 |
 | Eureka | http://localhost:8761 | Port 8761 |
 | Config | http://localhost:8888 | Port 8888 |
@@ -265,4 +265,4 @@ docker-compose up
 
 ---
 
-Ubac Build + Docker in 5 minuta! 🚀
+Build + Docker in 5 minutes! 🚀
