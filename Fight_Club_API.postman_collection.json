@@ -1,0 +1,622 @@
+{
+  "info": {
+    "name": "Fight Club API",
+    "description": "Complete API collection for Fight Club microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"testuser\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8765/api/auth/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8765",
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Validate Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{token}}\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8765/api/auth/validate",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8765",
+              "path": ["api", "auth", "validate"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fighter Service",
+      "item": [
+        {
+          "name": "Create Fighter",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Fighter\",\n  \"weightClass\": \"Heavyweight\",\n  \"birthDate\": \"1990-01-01\",\n  \"nationality\": \"USA\",\n  \"experienceYears\": 10,\n  \"skillLevel\": 8\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8765/api/fighters",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8765",
+              "path": ["api", "fighters"]
+            }
+          }
+        },
+        {
+          "name": "Get All Fighters",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8765/api/fighters",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8765",
+              "path": ["api", "fighters"]
+            }
+          }
+        },
+        {
+          "name": "Get Fighter by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8765/api/fighters/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8765",
+              "path": ["api", "fighters", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Top Fighters",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8765/api/fighters/top-fighters?limit=10",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8765",
+              "path": ["api", "fighters", "top-fighters"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Fighter by Name",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8765/api/fighters/search/by-name?name=John",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8765",
+              "path": ["api", "fighters", "search", "by-name"],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "John"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Fighter Record",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8765/api/fighters/1/record?result=WIN",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8765",
+              "path": ["api", "fighters", "1", "record"],
+              "query": [
+                {
+                  "key": "result",
+                  "value": "WIN"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Fighter",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8765/api/fighters/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8765",
+              "path": ["api", "fighters", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fight Service",
+      "item": [
+        {
+          "name": "Schedule Fight",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8765/api/fights/schedule?fighter1Id=1&fighter2Id=2&fightType=EXHIBITION",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8765",
+              "path": ["api", "fights", "schedule"],
+              "query": [
+                {
+                  "key": "fighter1Id",
+                  "value": "1"
+                },
+                {
+                  "key": "fighter2Id",
+                  "value": "2"
+                },
+                {
+                  "key": "fightType",
+                  "value": "EXHIBITION"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Fights",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8765/api/fights",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8765",
+              "path": ["api", "fights"]
+            }
+          }
+        },
+        {
+          "name": "Get Fight by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8765/api/fights/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8765",
+              "path": ["api", "fights", "1"]
+            }
+          }
+        },
+        {
+          "name": "Simulate Fight - COMPLEX OPERATION",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8765/api/fights/1/simulate",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8765",
+              "path": ["api", "fights", "1", "simulate"]
+            }
+          }
+        },
+        {
+          "name": "Get Fight History",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8765/api/fights/1/history",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8765",
+              "path": ["api", "fights", "1", "history"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tournament Service",
+      "item": [
+        {
+          "name": "Create Tournament",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"European Championship 2026\",\n  \"description\": \"Premier tournament\",\n  \"startDate\": \"2026-04-01T10:00:00Z\",\n  \"endDate\": \"2026-04-10T18:00:00Z\",\n  \"tournamentType\": \"KNOCKOUT\",\n  \"maxParticipants\": 16\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8765/api/tournaments",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8765",
+              "path": ["api", "tournaments"]
+            }
+          }
+        },
+        {
+          "name": "Add Participant",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8765/api/tournaments/1/participants/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8765",
+              "path": ["api", "tournaments", "1", "participants", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Tournament Participants",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8765/api/tournaments/1/participants",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8765",
+              "path": ["api", "tournaments", "1", "participants"]
+            }
+          }
+        },
+        {
+          "name": "Generate Bracket - COMPLEX OPERATION",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8765/api/tournaments/1/generate-bracket",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8765",
+              "path": ["api", "tournaments", "1", "generate-bracket"]
+            }
+          }
+        },
+        {
+          "name": "Get Tournament Bracket",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8765/api/tournaments/1/bracket",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8765",
+              "path": ["api", "tournaments", "1", "bracket"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Statistics Service",
+      "item": [
+        {
+          "name": "Get Complete Rankings",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8765/api/statistics/rankings",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8765",
+              "path": ["api", "statistics", "rankings"]
+            }
+          }
+        },
+        {
+          "name": "Get Fighter Ranking",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8765/api/statistics/rankings/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8765",
+              "path": ["api", "statistics", "rankings", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Top 10 Fighters",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8765/api/statistics/rankings/top/10",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8765",
+              "path": ["api", "statistics", "rankings", "top", "10"]
+            }
+          }
+        },
+        {
+          "name": "Get Leaderboard",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8765/api/statistics/leaderboard",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8765",
+              "path": ["api", "statistics", "leaderboard"]
+            }
+          }
+        },
+        {
+          "name": "Get Leaderboard by Weight Class",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8765/api/statistics/leaderboard/by-weight-class?weightClass=Heavyweight",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8765",
+              "path": ["api", "statistics", "leaderboard", "by-weight-class"],
+              "query": [
+                {
+                  "key": "weightClass",
+                  "value": "Heavyweight"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Season Statistics",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8765/api/statistics/season/1?result=WIN",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8765",
+              "path": ["api", "statistics", "season", "1"],
+              "query": [
+                {
+                  "key": "result",
+                  "value": "WIN"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Season Statistics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8765/api/statistics/season/2025",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8765",
+              "path": ["api", "statistics", "season", "2025"]
+            }
+          }
+        },
+        {
+          "name": "Recalculate Rankings",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8765/api/statistics/recalculate-rankings",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8765",
+              "path": ["api", "statistics", "recalculate-rankings"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

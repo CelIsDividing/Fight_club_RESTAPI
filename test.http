@@ -1,0 +1,195 @@
+### Fight Club API - Test Collection
+### Testiraj sve endpoint-e iz IntelliJ-a (Alt + Ctrl + Enter za pokreni)
+### NOTE: Using Eureka auto-discovery pattern: /{SERVICE-NAME}/path
+
+### ====== FIGHTER SERVICE ======
+
+### 1. KREIRAJ BORCA 1
+POST http://localhost:8765/FIGHTER-SERVICE/api/fighters
+Content-Type: application/json
+
+{
+  "name": "Aleksandar Mitrović",
+  "weightClass": "Heavyweight",
+  "birthDate": "1995-03-12",
+  "nationality": "Serbia",
+  "experienceYears": 10,
+  "skillLevel": 8
+}
+
+> {% client.global.set("fighter1Id", response.body.id); %}
+
+---
+
+### 2. KREIRAJ BORCA 2
+POST http://localhost:8765/FIGHTER-SERVICE/api/fighters
+Content-Type: application/json
+
+{
+  "name": "Novak Đoković",
+  "weightClass": "Heavyweight",
+  "birthDate": "1987-05-22",
+  "nationality": "Serbia",
+  "experienceYears": 15,
+  "skillLevel": 9
+}
+
+> {% client.global.set("fighter2Id", response.body.id); %}
+
+---
+
+### 3. DOBIJ SVE BORCE
+GET http://localhost:8765/FIGHTER-SERVICE/api/fighters
+
+---
+
+### 4. DOBIJ BORCA PO ID
+GET http://localhost:8765/FIGHTER-SERVICE/api/fighters/{{fighter1Id}}
+
+---
+
+### 5. DOBIJ TOP FIGHTERS
+GET http://localhost:8765/FIGHTER-SERVICE/api/fighters/top-fighters?limit=10
+
+---
+
+### ====== FIGHT SERVICE - KOMPLEKSNA OPERACIJA! ======
+
+### 6. RASPOREDI MEČKO (sa probabilističkim proračunom)
+POST http://localhost:8765/FIGHT-SERVICE/api/fights/schedule?fighter1Id={{fighter1Id}}&fighter2Id={{fighter2Id}}&fightType=EXHIBITION
+
+> {% client.global.set("fightId", response.body.id); %}
+
+---
+
+### 7. DOBIJ MEČKO DETALJNO
+GET http://localhost:8765/FIGHT-SERVICE/api/fights/{{fightId}}
+
+---
+
+### 8. SIMULIRAJ MEČKO ⚡⚡⚡
+### NAJKOMPLEKSNIJA OPERACIJA - PROBABILISTIČKI MEČEVI + RANDOM REZULTAT
+POST http://localhost:8765/FIGHT-SERVICE/api/fights/{{fightId}}/simulate
+
+---
+
+### 9. DOBIJ MEČKO ISTORIJU
+GET http://localhost:8765/FIGHT-SERVICE/api/fights/{{fightId}}/history
+
+---
+
+### 10. DOBIJ SVE MEČKOVE
+GET http://localhost:8765/FIGHT-SERVICE/api/fights
+
+---
+
+### ====== TOURNAMENT SERVICE ======
+
+### 11. KREIRAJ TURNIR
+POST http://localhost:8765/TOURNAMENT-SERVICE/api/tournaments
+Content-Type: application/json
+
+{
+  "name": "European Championship 2026",
+  "description": "Premier tournament",
+  "startDate": "2026-04-01T10:00:00Z",
+  "endDate": "2026-04-10T18:00:00Z",
+  "tournamentType": "KNOCKOUT",
+  "maxParticipants": 8
+}
+
+> {% client.global.set("tournamentId", response.body.id); %}
+
+---
+
+### 12. DODAJ UČESNIKA 1
+POST http://localhost:8765/TOURNAMENT-SERVICE/api/tournaments/{{tournamentId}}/participants/{{fighter1Id}}
+
+---
+
+### 13. DODAJ UČESNIKA 2
+POST http://localhost:8765/TOURNAMENT-SERVICE/api/tournaments/{{tournamentId}}/participants/{{fighter2Id}}
+
+---
+
+### 14. DOBIJ UČESNIKE
+GET http://localhost:8765/TOURNAMENT-SERVICE/api/tournaments/{{tournamentId}}/participants
+
+---
+
+### 15. GENERIŠI BRACKET ⚡⚡⚡
+### KOMPLEKSNA OPERACIJA - KNOCKOUT BRACKET GENERATION
+POST http://localhost:8765/TOURNAMENT-SERVICE/api/tournaments/{{tournamentId}}/generate-bracket
+
+---
+
+### 16. DOBIJ BRACKET
+GET http://localhost:8765/TOURNAMENT-SERVICE/api/tournaments/{{tournamentId}}/bracket
+
+---
+
+### 17. DOBIJ TURNIR DETALJNO
+GET http://localhost:8765/TOURNAMENT-SERVICE/api/tournaments/{{tournamentId}}
+
+---
+
+### ====== STATISTICS SERVICE - KOMPLEKSNA OPERACIJA! ======
+
+### 18. UPDATE FIGHTER RANKING (Rating calculation formula)
+PUT http://localhost:8765/STATISTICS-SERVICE/api/statistics/rankings/{{fighter1Id}}
+
+---
+
+### 19. DOBIJ FIGHTER RANKING
+GET http://localhost:8765/STATISTICS-SERVICE/api/statistics/rankings/{{fighter1Id}}
+
+---
+
+### 20. DOBIJ TOP 10 FIGHTERS
+GET http://localhost:8765/STATISTICS-SERVICE/api/statistics/rankings/top/10
+
+---
+
+### 21. DOBIJ KOMPLETAN RANKING ⚡⚡⚡
+### KOMPLEKSNA OPERACIJA - RATING POINTS + RANK DODELOM
+GET http://localhost:8765/STATISTICS-SERVICE/api/statistics/rankings
+
+---
+
+### 22. DOBIJ LEADERBOARD
+GET http://localhost:8765/STATISTICS-SERVICE/api/statistics/leaderboard
+
+---
+
+### 23. DOBIJ SEASON STATISTICS
+GET http://localhost:8765/STATISTICS-SERVICE/api/statistics/season/2026
+
+---
+
+### ====== ADDITIONAL TESTS ======
+
+### 24. KREIRAJ BORCA 3 (za turnamont)
+POST http://localhost:8765/FIGHTER-SERVICE/api/fighters
+Content-Type: application/json
+
+{
+  "name": "Rafael Nadal",
+  "weightClass": "Middleweight",
+  "birthDate": "1986-06-03",
+  "nationality": "Spain",
+  "experienceYears": 20,
+  "skillLevel": 9
+}
+
+> {% client.global.set("fighter3Id", response.body.id); %}
+
+---
+
+### 25. UPDATE BODOVE BORCA
+PATCH http://localhost:8765/FIGHTER-SERVICE/api/fighters/{{fighter1Id}}/record?result=WIN
+
+---
+
+### 26. RECALCULATE SVE RANKINGS
+POST http://localhost:8765/STATISTICS-SERVICE/api/statistics/recalculate-rankings
+

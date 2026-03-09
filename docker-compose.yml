@@ -1,0 +1,185 @@
+version: '3.8'
+
+services:
+  # MySQL Database
+  mysql:
+    image: mysql:8.0
+    container_name: fight_club_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: fight_club
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./database.sql:/docker-entrypoint-initdb.d/database.sql
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+    networks:
+      - fight_club_network
+
+  # Eureka Server
+  eureka-server:
+    image: fight-club/eureka-server:latest
+    build:
+      context: .
+      dockerfile: eureka-server/Dockerfile
+    container_name: eureka-server
+    ports:
+      - "8761:8761"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+    depends_on:
+      - mysql
+    networks:
+      - fight_club_network
+
+  # Config Server
+  config-server:
+    image: fight-club/config-server:latest
+    build:
+      context: .
+      dockerfile: config-server/Dockerfile
+    container_name: config-server
+    ports:
+      - "8888:8888"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+    volumes:
+      - ./config-repo:/config-repo
+    depends_on:
+      - eureka-server
+    networks:
+      - fight_club_network
+
+  # Fighter Service
+  fighter-service:
+    image: fight-club/fighter-service:latest
+    build:
+      context: .
+      dockerfile: fighter-service/Dockerfile
+    container_name: fighter-service
+    ports:
+      - "8001:8001"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/fight_club?useSSL=false&serverTimezone=UTC
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+      config-server:
+        condition: service_started
+    networks:
+      - fight_club_network
+
+  # Fight Service
+  fight-service:
+    image: fight-club/fight-service:latest
+    build:
+      context: .
+      dockerfile: fight-service/Dockerfile
+    container_name: fight-service
+    ports:
+      - "8002:8002"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/fight_club?useSSL=false&serverTimezone=UTC
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+      fighter-service:
+        condition: service_started
+      config-server:
+        condition: service_started
+    networks:
+      - fight_club_network
+
+  # Tournament Service
+  tournament-service:
+    image: fight-club/tournament-service:latest
+    build:
+      context: .
+      dockerfile: tournament-service/Dockerfile
+    container_name: tournament-service
+    ports:
+      - "8003:8003"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/fight_club?useSSL=false&serverTimezone=UTC
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+      fight-service:
+        condition: service_started
+      config-server:
+        condition: service_started
+    networks:
+      - fight_club_network
+
+  # Statistics Service
+  statistics-service:
+    image: fight-club/statistics-service:latest
+    build:
+      context: .
+      dockerfile: statistics-service/Dockerfile
+    container_name: statistics-service
+    ports:
+      - "8004:8004"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/fight_club?useSSL=false&serverTimezone=UTC
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
+    depends_on:
+      mysql:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+      fight-service:
+        condition: service_started
+      config-server:
+        condition: service_started
+    networks:
+      - fight_club_network
+
+  # API Gateway
+  api-gateway:
+    image: fight-club/api-gateway:latest
+    build:
+      context: .
+      dockerfile: api-gateway/Dockerfile
+    container_name: api-gateway
+    ports:
+      - "8765:8765"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+    depends_on:
+      - eureka-server
+      - fighter-service
+      - fight-service
+      - tournament-service
+      - statistics-service
+    networks:
+      - fight_club_network
+
+volumes:
+  mysql_data:
+
+networks:
+  fight_club_network:
+    driver: bridge
